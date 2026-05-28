@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<meta name="description" content="GenoCraft Bio - ゲノム編集と精密育種の B2B 受託パートナー。生命の設計図を、確かな技術で。研究マウス・細胞・精密育種・薬効評価まで一気通貫。" />
+<title>GenoCraft Bio | 生命の設計図を、確かな技術で。— ゲノム編集 B2B 受託パートナー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#0B1F3A;
+  --navy-2:#13294B;
+  --bg:#FAFAF7;
+  --bg-2:#F5F7FA;
+  --ink:#0A0F1A;
+  --ink-2:#3A4252;
+  --green:#00C896;
+  --cyan:#7FE5D9;
+  --coral:#FF6B5B;
+  --gold:#D4AF37;
+  --line:rgba(255,255,255,.12);
+  --shadow:0 24px 60px -20px rgba(11,31,58,.28);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Sans",sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:"Cormorant Garamond",serif;letter-spacing:.02em}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;letter-spacing:.04em}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+
+/* ============ DEMO DISCLAIMER (top) ============ */
+.demo-disclaimer{
+  background:#1A0B0B;
+  color:#FFD9D4;
+  text-align:center;
+  font-size:12px;
+  padding:8px 16px;
+  letter-spacing:.04em;
+  border-bottom:1px solid #3A0F0F;
+}
+.demo-disclaimer strong{color:#FF6B5B;letter-spacing:.12em;margin-right:8px}
+
+/* ============ HEADER ============ */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(11,31,58,.92);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  color:#fff;
+}
+.header-inner{
+  max-width:1280px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:14px;
+  box-shadow:0 6px 24px -6px rgba(0,200,150,.6);
+}
+.logo-text{font-size:18px}
+.logo-text small{display:block;font-size:9px;font-weight:500;color:var(--cyan);letter-spacing:.3em;margin-top:-2px}
+.nav{display:none;gap:28px;font-size:13.5px;color:#D6E0F0}
+.nav a:hover{color:var(--green)}
+@media(min-width:980px){.nav{display:flex}}
+.cta-mini{
+  background:var(--coral);color:#fff;
+  padding:10px 18px;border-radius:999px;font-weight:700;font-size:13px;
+  border:none;letter-spacing:.04em;
+  box-shadow:0 8px 24px -8px rgba(255,107,91,.7);
+  transition:transform .2s;
+}
+.cta-mini:hover{transform:translateY(-2px)}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:var(--navy);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background-image:url('./images/genocraft-bio/hero_lab.png');
+  background-size:cover;background-position:center;
+  opacity:.42;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(800px 400px at 75% 20%,rgba(0,200,150,.25),transparent 60%),
+    radial-gradient(1000px 500px at 20% 100%,rgba(127,229,217,.18),transparent 60%),
+    linear-gradient(180deg,rgba(11,31,58,.55) 0%,rgba(11,31,58,.85) 100%);
+}
+.hero-inner{
+  position:relative;
+  max-width:1280px;margin:0 auto;
+  padding:90px 24px 120px;
+  display:grid;gap:36px;
+}
+@media(min-width:980px){.hero-inner{grid-template-columns:1.2fr 1fr;align-items:center;padding:120px 24px 140px}}
+.kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.3em;color:var(--cyan);
+  text-transform:uppercase;font-weight:700;
+}
+.kicker::before{content:"";width:32px;height:1px;background:var(--cyan)}
+.hero h1{
+  font-size:clamp(34px,5.5vw,68px);font-weight:900;line-height:1.1;
+  margin:18px 0 24px;letter-spacing:.01em;
+}
+.hero h1 .em{
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+  font-size:clamp(15px,1.5vw,18px);color:#D6E0F0;
+  max-width:580px;margin-bottom:32px;
+}
+.hero-badges{
+  display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px;
+}
+.badge{
+  display:flex;flex-direction:column;align-items:flex-start;
+  padding:16px 22px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.04);backdrop-filter:blur(6px);min-width:140px;
+}
+.badge-num{
+  font-family:"Cormorant Garamond",serif;
+  font-size:34px;font-weight:700;color:var(--green);line-height:1;
+}
+.badge-num sup{font-size:18px;color:var(--cyan)}
+.badge-lbl{font-size:11.5px;color:#A8B5CC;margin-top:6px;letter-spacing:.1em;text-transform:uppercase}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap}
+.cta-primary{
+  background:var(--coral);color:#fff;
+  padding:18px 34px;border-radius:14px;font-weight:800;font-size:15px;
+  border:none;letter-spacing:.05em;
+  box-shadow:0 16px 40px -12px rgba(255,107,91,.6);
+  transition:transform .2s,box-shadow .2s;
+}
+.cta-primary:hover{transform:translateY(-3px);box-shadow:0 24px 50px -12px rgba(255,107,91,.75)}
+.cta-secondary{
+  background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4);
+  padding:18px 34px;border-radius:14px;font-weight:700;font-size:14px;
+  letter-spacing:.04em;
+}
+.cta-secondary:hover{border-color:var(--cyan);color:var(--cyan)}
+
+.hero-stat-card{
+  background:rgba(255,255,255,.05);border:1px solid var(--line);
+  border-radius:18px;padding:26px;backdrop-filter:blur(10px);
+}
+.hero-stat-card h3{
+  margin:0 0 16px;font-size:13px;color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;
+}
+.hero-stat-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
+.hero-stat-row:last-child{border-bottom:none}
+.hero-stat-row span:first-child{color:#A8B5CC;font-size:13px}
+.hero-stat-row span:last-child{color:#fff;font-weight:700;font-family:"Cormorant Garamond",serif;font-size:22px}
+
+/* ============ PAIN STRIP ============ */
+.pain-strip{
+  background:#0A0F1A;color:#fff;padding:30px 24px;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.pain-inner{
+  max-width:1280px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;
+}
+.pain-item{
+  display:flex;align-items:flex-start;gap:12px;font-size:13.5px;color:#C9D1E0;
+}
+.pain-x{
+  flex-shrink:0;width:26px;height:26px;border-radius:50%;
+  background:rgba(255,107,91,.15);color:var(--coral);
+  display:grid;place-items:center;font-weight:900;font-size:13px;
+}
+
+/* ============ SECTION COMMON ============ */
+section{padding:100px 24px}
+.section-inner{max-width:1280px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:56px}
+.section-kicker{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:12px;letter-spacing:.3em;color:var(--green);
+  text-transform:uppercase;font-weight:700;margin-bottom:16px;
+}
+.section-kicker::before,.section-kicker::after{content:"";width:24px;height:1px;background:var(--green)}
+.section-title{
+  font-size:clamp(28px,3.5vw,44px);font-weight:900;
+  line-height:1.25;letter-spacing:.01em;margin:0 0 18px;
+}
+.section-sub{font-size:15.5px;color:var(--ink-2);max-width:680px;margin:0 auto}
+
+/* ============ CORE CAPABILITIES (HEXAGON) ============ */
+.skills{
+  background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);
+  position:relative;overflow:hidden;
+}
+.hex-wrap{
+  position:relative;
+  width:min(560px,90vw);aspect-ratio:1/1;margin:0 auto;
+}
+.hex-svg{position:absolute;inset:0;width:100%;height:100%}
+.hex-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:42%;aspect-ratio:1/1;border-radius:50%;
+  overflow:hidden;border:3px solid var(--green);
+  box-shadow:0 0 0 8px rgba(0,200,150,.15),0 20px 60px -12px rgba(11,31,58,.4);
+}
+.hex-center img{width:100%;height:100%;object-fit:cover}
+.hex-label{
+  position:absolute;background:#fff;
+  border-radius:12px;padding:12px 16px;
+  box-shadow:0 14px 36px -12px rgba(11,31,58,.25);
+  border:1px solid #E6EAF0;
+  min-width:140px;
+}
+.hex-label .l-num{
+  font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:700;
+  color:var(--green);line-height:1;
+}
+.hex-label .l-num sup{font-size:13px;color:var(--gold)}
+.hex-label .l-name{font-size:11.5px;color:var(--ink-2);font-weight:700;margin-top:4px;letter-spacing:.06em}
+.hex-l1{top:0;left:50%;transform:translate(-50%,-30%)}
+.hex-l2{top:25%;right:-2%;transform:translateX(20%)}
+.hex-l3{bottom:25%;right:-2%;transform:translateX(20%)}
+.hex-l4{bottom:0;left:50%;transform:translate(-50%,30%)}
+.hex-l5{bottom:25%;left:-2%;transform:translateX(-20%)}
+.hex-l6{top:25%;left:-2%;transform:translateX(-20%)}
+@media(max-width:720px){
+  .hex-wrap{width:88vw}
+  .hex-label{min-width:110px;padding:8px 12px}
+  .hex-label .l-num{font-size:18px}
+  .hex-label .l-name{font-size:10px}
+}
+
+/* ============ CONCEPT ============ */
+.concept{background:#fff}
+.concept-grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:40px}
+.concept-card{
+  border:1px solid #E6EAF0;border-radius:var(--radius);
+  padding:36px 30px;background:#fff;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.concept-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--green)}
+.concept-icon{
+  width:54px;height:54px;border-radius:14px;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:22px;
+  margin-bottom:22px;box-shadow:0 10px 28px -8px rgba(0,200,150,.5);
+}
+.concept-card h3{margin:0 0 12px;font-size:19px;font-weight:800;color:var(--navy)}
+.concept-card p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+/* ============ SERVICES GRID ============ */
+.services{background:var(--bg-2)}
+.services-grid{
+  display:grid;gap:28px;margin-top:40px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+}
+.service-card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  box-shadow:0 14px 40px -16px rgba(11,31,58,.16);
+  border:1px solid #E6EAF0;
+  transition:transform .3s,box-shadow .3s;
+  position:relative;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -16px rgba(11,31,58,.28)}
+.service-img{
+  position:relative;aspect-ratio:4/3;overflow:hidden;
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));
+}
+.service-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .6s ease;
+}
+.service-card:hover .service-img img{transform:scale(1.08)}
+.service-tag{
+  position:absolute;top:14px;left:14px;
+  background:rgba(11,31,58,.85);color:var(--cyan);
+  padding:6px 12px;border-radius:999px;
+  font-size:10.5px;font-weight:700;letter-spacing:.16em;
+  backdrop-filter:blur(8px);
+}
+.service-num{
+  position:absolute;top:14px;right:14px;
+  background:var(--gold);color:var(--navy);
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:"Cormorant Garamond",serif;font-weight:700;font-size:16px;
+}
+.service-body{padding:26px 24px 28px}
+.service-body h3{margin:0 0 10px;font-size:20px;font-weight:800;color:var(--navy)}
+.service-body p{margin:0 0 18px;font-size:14px;color:var(--ink-2);min-height:48px}
+.service-meta{
+  display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink-2);
+  padding-top:14px;border-top:1px dashed #E6EAF0;
+}
+.service-meta b{color:var(--navy)}
+
+/* ============ HOW IT WORKS ============ */
+.howto{background:#fff}
+.howto-row{
+  display:grid;gap:24px;margin-top:40px;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+.howto-step{
+  position:relative;padding:36px 28px;
+  border:1.5px solid #E6EAF0;border-radius:var(--radius);
+  background:linear-gradient(180deg,#fff,var(--bg));
+}
+.howto-step::before{
+  content:attr(data-step);
+  position:absolute;top:-22px;left:24px;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--navy);color:#fff;
+  display:grid;place-items:center;
+  font-family:"Cormorant Garamond",serif;font-weight:700;font-size:22px;
+  box-shadow:0 10px 28px -8px rgba(11,31,58,.5);
+}
+.howto-step h4{margin:14px 0 10px;font-size:18px;font-weight:800;color:var(--navy)}
+.howto-step p{margin:0 0 12px;color:var(--ink-2);font-size:14px}
+.howto-time{
+  display:inline-block;background:rgba(0,200,150,.12);color:var(--green);
+  font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:999px;letter-spacing:.08em;
+}
+
+/* ============ PROVEN QUALITY ============ */
+.proof{
+  background:var(--navy);color:#fff;
+  background-image:radial-gradient(800px 400px at 50% 0%,rgba(0,200,150,.18),transparent 60%);
+}
+.proof .section-title{color:#fff}
+.proof .section-sub{color:#A8B5CC}
+.stats-grid{
+  display:grid;gap:24px;margin:48px 0 60px;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+.stat-card{
+  border:1px solid var(--line);border-radius:18px;
+  background:rgba(255,255,255,.04);backdrop-filter:blur(8px);
+  padding:30px 24px;text-align:center;
+}
+.stat-num{
+  font-family:"Cormorant Garamond",serif;
+  font-size:54px;font-weight:700;line-height:1;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat-num sup{font-size:24px;color:var(--gold);-webkit-text-fill-color:var(--gold)}
+.stat-lbl{margin-top:14px;font-size:12.5px;letter-spacing:.1em;color:#A8B5CC;text-transform:uppercase}
+
+.press-banner{
+  margin-top:50px;padding:28px;
+  border:1px solid var(--line);border-radius:18px;
+  background:rgba(255,255,255,.03);
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;justify-content:center;
+}
+.press-banner-title{color:var(--cyan);font-size:11px;letter-spacing:.3em;font-weight:700;text-transform:uppercase}
+.press-logos{display:flex;gap:32px;flex-wrap:wrap;align-items:center}
+.press-logo{color:#fff;font-weight:800;font-size:14px;letter-spacing:.06em;opacity:.65;font-family:"Cormorant Garamond",serif}
+
+/* ============ VOICE ============ */
+.voice{background:var(--bg)}
+.voice-grid{display:grid;gap:24px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.voice-card{
+  background:#fff;border-radius:var(--radius);
+  padding:30px;border:1px solid #E6EAF0;
+  box-shadow:0 12px 32px -16px rgba(11,31,58,.16);
+}
+.voice-stars{color:var(--gold);font-size:14px;letter-spacing:2px;margin-bottom:12px}
+.voice-text{font-size:14.5px;color:var(--ink);margin:0 0 18px;line-height:1.75}
+.voice-text::before{content:"\201C";font-family:"Cormorant Garamond",serif;font-size:54px;color:var(--green);line-height:0;margin-right:6px;vertical-align:-22px}
+.voice-author{
+  padding-top:18px;border-top:1px solid #E6EAF0;
+  display:flex;align-items:center;gap:14px;
+}
+.voice-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--navy),var(--green));
+  color:#fff;display:grid;place-items:center;font-weight:800;
+}
+.voice-meta{font-size:13px}
+.voice-meta b{display:block;color:var(--navy)}
+.voice-meta span{color:var(--ink-2);font-size:12px}
+
+/* ============ FAQ ============ */
+.faq{background:#fff}
+.faq-list{margin-top:40px;max-width:840px;margin-left:auto;margin-right:auto}
+.faq-item{
+  border:1px solid #E6EAF0;border-radius:14px;
+  margin-bottom:14px;overflow:hidden;
+  background:var(--bg);transition:border-color .2s;
+}
+.faq-item[open]{border-color:var(--green);background:#fff;box-shadow:0 10px 28px -14px rgba(0,200,150,.3)}
+.faq-q{
+  padding:20px 24px;cursor:pointer;
+  font-weight:700;font-size:15.5px;color:var(--navy);
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  list-style:none;
+}
+.faq-q::-webkit-details-marker{display:none}
+.faq-q::after{
+  content:"+";color:var(--green);font-size:24px;font-weight:300;
+  transition:transform .2s;
+}
+.faq-item[open] .faq-q::after{transform:rotate(45deg)}
+.faq-q-num{
+  color:var(--green);font-family:"Cormorant Garamond",serif;
+  font-weight:700;font-size:20px;margin-right:14px;
+}
+.faq-a{padding:0 24px 22px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+
+/* ============ CAMPAIGN ============ */
+.campaign{
+  background:linear-gradient(135deg,#1F3A2E,#0B1F3A);
+  color:#fff;text-align:center;padding:80px 24px;
+}
+.campaign-kicker{
+  color:var(--gold);font-size:12px;letter-spacing:.3em;font-weight:700;text-transform:uppercase;
+}
+.campaign h2{
+  font-size:clamp(28px,4vw,44px);font-weight:900;
+  margin:14px 0 18px;line-height:1.25;
+}
+.campaign h2 .em{color:var(--gold)}
+.campaign p{color:#C9D1E0;max-width:620px;margin:0 auto 32px;font-size:15px}
+.campaign .cta-primary{background:var(--gold);color:var(--navy);box-shadow:0 16px 40px -12px rgba(212,175,55,.5)}
+.campaign-deadline{display:inline-block;margin-top:24px;font-size:12px;color:#C9D1E0;letter-spacing:.1em}
+
+/* ============ FINAL CTA ============ */
+.final-cta{
+  position:relative;color:#fff;overflow:hidden;
+  background:var(--navy);padding:120px 24px;
+}
+.final-cta-bg{
+  position:absolute;inset:0;
+  background-image:url('./images/genocraft-bio/final_cta.png');
+  background-size:cover;background-position:center;
+  opacity:.38;
+}
+.final-cta-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(11,31,58,.55),rgba(11,31,58,.92));
+}
+.final-cta-inner{position:relative;max-width:920px;margin:0 auto;text-align:center}
+.final-cta h2{
+  font-size:clamp(30px,4.5vw,52px);font-weight:900;
+  margin:0 0 20px;line-height:1.22;
+}
+.final-cta h2 .em{
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.final-cta p{color:#D6E0F0;font-size:16px;max-width:560px;margin:0 auto 36px}
+.guarantee-row{
+  display:grid;gap:18px;margin-top:48px;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+}
+.guarantee{
+  padding:22px;border:1px solid var(--line);border-radius:14px;
+  background:rgba(255,255,255,.05);backdrop-filter:blur(6px);
+}
+.guarantee-icon{font-size:24px;margin-bottom:8px}
+.guarantee b{display:block;color:#fff;margin-bottom:4px}
+.guarantee span{font-size:12.5px;color:#A8B5CC}
+
+/* ============ FOOTER ============ */
+footer{
+  background:#0A0F1A;color:#A8B5CC;padding:60px 24px 30px;
+  border-top:1px solid var(--line);
+}
+.footer-inner{max-width:1280px;margin:0 auto;display:grid;gap:40px}
+@media(min-width:760px){.footer-inner{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.footer-col h5{color:#fff;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:0 0 16px}
+.footer-col a{display:block;font-size:13px;color:#A8B5CC;padding:5px 0}
+.footer-col a:hover{color:var(--green)}
+.footer-bottom{
+  max-width:1280px;margin:50px auto 0;padding-top:24px;
+  border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:12px;color:#6B7990;
+}
+.footer-disclaimer{
+  max-width:1280px;margin:34px auto 0;
+  padding:22px;border:1px solid rgba(255,107,91,.25);
+  border-radius:12px;background:rgba(255,107,91,.04);
+  font-size:12.5px;color:#FFD9D4;line-height:1.85;
+}
+.footer-disclaimer strong{color:var(--coral);letter-spacing:.1em;display:block;margin-bottom:8px}
+
+/* ============ STICKY BOTTOM CTA (mobile) ============ */
+.sticky-bottom{
+  position:fixed;bottom:0;left:0;right:0;z-index:40;
+  background:rgba(11,31,58,.97);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding:12px 16px;
+  display:flex;gap:10px;align-items:center;
+}
+@media(min-width:980px){.sticky-bottom{display:none}}
+.sticky-bottom .cta-primary{flex:1;padding:14px 18px;font-size:14px}
+.sticky-bottom .cta-secondary{padding:14px 18px;font-size:13px;color:#fff;border-color:rgba(255,255,255,.3)}
+</style>
+</head>
+<body>
+
+<div class="demo-disclaimer">
+  <strong>CONCEPT DESIGN DEMO</strong>これはCVR最適化LPデザインのコンセプトデモです。架空ブランド「GenoCraft Bio」を用いた実装サンプルであり、特定企業の公式サイトではありません。
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">GB</div>
+      <div class="logo-text">GenoCraft Bio<small>PRECISION GENOME ENGINEERING</small></div>
+    </a>
+    <nav class="nav">
+      <a href="#concept">技術コンセプト</a>
+      <a href="#services">サービス</a>
+      <a href="#proof">実績</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="cta-mini" onclick="alert('コンセプトデモです。実際の問い合わせは行われません。')">無料相談</button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="kicker">B2B GENOME ENGINEERING PARTNER</span>
+      <h1>生命の設計図を、<br/><span class="em">確かな技術</span>で。</h1>
+      <p class="lead">ゲノム編集と精密育種で、製薬・アカデミア・農畜産の研究を、<b>"納期が読める"</b>パートナーが支えます。マウス・細胞・モデル動物・薬効評価まで、ワンストップで。</p>
+      <div class="hero-badges">
+        <div class="badge"><div class="badge-num">1,200<sup>+</sup></div><div class="badge-lbl">累計受託案件</div></div>
+        <div class="badge"><div class="badge-num">480<sup>+</sup></div><div class="badge-lbl">学術論文掲載</div></div>
+        <div class="badge"><div class="badge-num">98<sup>%</sup></div><div class="badge-lbl">納期遵守率</div></div>
+      </div>
+      <div class="cta-row">
+        <button class="cta-primary" onclick="alert('コンセプトデモです。実際の問い合わせは行われません。')">無料技術相談を申し込む →</button>
+        <button class="cta-secondary" onclick="alert('コンセプトデモです。')">サービス資料DL</button>
+      </div>
+    </div>
+    <div class="hero-stat-card">
+      <h3>受託状況ライブ（今月）</h3>
+      <div class="hero-stat-row"><span>稼働プロジェクト</span><span>147</span></div>
+      <div class="hero-stat-row"><span>平均納期</span><span>4.2ヶ月</span></div>
+      <div class="hero-stat-row"><span>編集成功率</span><span>96.8%</span></div>
+      <div class="hero-stat-row"><span>顧客満足度</span><span>4.9 / 5.0</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAIN STRIP ============ -->
+<div class="pain-strip">
+  <div class="pain-inner">
+    <div class="pain-item"><div class="pain-x">×</div><div>外注先からの進捗報告が遅い・見えない</div></div>
+    <div class="pain-item"><div class="pain-x">×</div><div>ゲノム編集の成功率が安定せず納期が読めない</div></div>
+    <div class="pain-item"><div class="pain-x">×</div><div>マウスと細胞で発注先がバラバラ・手間が二重化</div></div>
+    <div class="pain-item"><div class="pain-x">×</div><div>論文化に必要な品質保証データが不足する</div></div>
+    <div class="pain-item"><div class="pain-x">×</div><div>動物実験倫理・コンプライアンス対応の負担が大きい</div></div>
+  </div>
+</div>
+
+<!-- ============ CORE CAPABILITIES (HEXAGON) ============ -->
+<section class="skills" id="capabilities">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-kicker">Core Capabilities</div>
+      <h2 class="section-title">6 つの内包スキルで、<br/>研究の "解けない課題" を解く</h2>
+      <p class="section-sub">高効率ゲノム編集を起点に、品質保証・進捗可視化・倫理対応まで一気通貫。研究現場が抱える 6 つの痛点に、それぞれ独立した強みで応えます。</p>
+    </div>
+    <div class="hex-wrap">
+      <svg class="hex-svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <defs>
+          <linearGradient id="hexgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#00C896" stop-opacity=".22"/>
+            <stop offset="100%" stop-color="#7FE5D9" stop-opacity=".08"/>
+          </linearGradient>
+        </defs>
+        <polygon points="50,8 88,28 88,72 50,92 12,72 12,28"
+          fill="url(#hexgrad)" stroke="#00C896" stroke-width=".7" stroke-dasharray="2 2" opacity=".7"/>
+        <polygon points="50,22 76,35 76,65 50,78 24,65 24,35"
+          fill="none" stroke="#7FE5D9" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".5"/>
+        <line x1="50" y1="8" x2="50" y2="92" stroke="#7FE5D9" stroke-width=".3" opacity=".4"/>
+        <line x1="12" y1="28" x2="88" y2="72" stroke="#7FE5D9" stroke-width=".3" opacity=".4"/>
+        <line x1="88" y1="28" x2="12" y2="72" stroke="#7FE5D9" stroke-width=".3" opacity=".4"/>
+      </svg>
+      <div class="hex-center">
+        <img src="./images/genocraft-bio/skill_core.png" alt="Core technology" />
+      </div>
+      <div class="hex-label hex-l1"><div class="l-num">96.8<sup>%</sup></div><div class="l-name">編集成功率</div></div>
+      <div class="hex-label hex-l2"><div class="l-num">4.2<sup>mo</sup></div><div class="l-name">平均納期</div></div>
+      <div class="hex-label hex-l3"><div class="l-num">24<sup>h</sup></div><div class="l-name">進捗更新</div></div>
+      <div class="hex-label hex-l4"><div class="l-num">ISO<sup>★</sup></div><div class="l-name">品質保証</div></div>
+      <div class="hex-label hex-l5"><div class="l-num">3R<sup>準拠</sup></div><div class="l-name">倫理対応</div></div>
+      <div class="hex-label hex-l6"><div class="l-num">480<sup>+</sup></div><div class="l-name">論文実績</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONCEPT ============ -->
+<section class="concept" id="concept">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-kicker">Why GenoCraft Bio</div>
+      <h2 class="section-title">なぜ "納期が読める" を、<br/>私たちは約束できるのか。</h2>
+      <p class="section-sub">独自に最適化した高効率ゲノム編集プロセスと、研究現場と共に磨き上げた進捗可視化システムが、業界平均を大きく上回る成功率と納期遵守率を実現します。</p>
+    </div>
+    <div class="concept-grid">
+      <div class="concept-card">
+        <div class="concept-icon">①</div>
+        <h3>独自最適化 CRISPR プロトコル</h3>
+        <p>ガイドRNA設計からノックイン精度までを内製アルゴリズムで最適化。一般的な編集成功率（70-85%）に対し、当社平均 <b>96.8%</b> を実現。やり直しが激減し納期の不確実性を排除。</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">②</div>
+        <h3>24時間更新ダッシュボード</h3>
+        <p>受託したすべての案件で、編集段階・スクリーニング進捗・出荷予定を専用ダッシュボードで <b>24時間以内</b> に反映。「いま何が進んでいるか」が常に見える。</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-icon">③</div>
+        <h3>論文化・倫理対応の完全パッケージ</h3>
+        <p>品質保証データ（シーケンス・コピー数・オフターゲット解析）と動物実験倫理書類を標準添付。論文 Methods 章に <b>そのまま転載できる</b> 形式で納品。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES GRID ============ -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-kicker">Service Lineup</div>
+      <h2 class="section-title">4 つの受託サービスで、<br/>研究の最初から論文化まで。</h2>
+      <p class="section-sub">単発依頼から大規模プロジェクトまで対応。複数サービス組み合わせの場合は専任プロジェクトマネージャがワンストップで進行管理します。</p>
+    </div>
+    <div class="services-grid">
+      <article class="service-card">
+        <div class="service-img">
+          <img src="./images/genocraft-bio/service_mouse.png" alt="Research Mouse Service" loading="lazy" />
+          <span class="service-tag">RESEARCH MOUSE</span>
+          <span class="service-num">01</span>
+        </div>
+        <div class="service-body">
+          <h3>ゲノム編集マウス受託作製</h3>
+          <p>ノックアウト・ノックイン・コンディショナル・点変異まで、研究目的に応じた精密設計でマウスを作製。</p>
+          <div class="service-meta">
+            <span>納期 <b>3.5ヶ月〜</b></span>
+            <span>編集成功率 <b>96%以上</b></span>
+          </div>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-img">
+          <img src="./images/genocraft-bio/service_cells.png" alt="Cell Engineering Service" loading="lazy" />
+          <span class="service-tag">CELL ENGINEERING</span>
+          <span class="service-num">02</span>
+        </div>
+        <div class="service-body">
+          <h3>細胞株作製・培養受託</h3>
+          <p>株式樹立・大量培養・凍結保管・特性解析まで。iPS・ES・体細胞いずれも対応。</p>
+          <div class="service-meta">
+            <span>納期 <b>2ヶ月〜</b></span>
+            <span>細胞種 <b>40+ 種類</b></span>
+          </div>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-img">
+          <img src="./images/genocraft-bio/service_breeding.png" alt="Precision Breeding" loading="lazy" />
+          <span class="service-tag">PRECISION BREEDING</span>
+          <span class="service-num">03</span>
+        </div>
+        <div class="service-body">
+          <h3>精密育種（農畜産応用）</h3>
+          <p>農作物・畜産動物の品種改良をゲノム編集で。高収量・耐病性・気候適応など、産業課題に直結。</p>
+          <div class="service-meta">
+            <span>対象 <b>植物 / 畜産</b></span>
+            <span>連携 <b>大学・公的機関</b></span>
+          </div>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-img">
+          <img src="./images/genocraft-bio/service_drug.png" alt="Drug Efficacy Testing" loading="lazy" />
+          <span class="service-tag">DRUG EFFICACY</span>
+          <span class="service-num">04</span>
+        </div>
+        <div class="service-body">
+          <h3>モデル動物・薬効評価試験</h3>
+          <p>疾患モデルマウスを用いた薬効評価・抗体作製・前臨床データ取得まで一気通貫で。</p>
+          <div class="service-meta">
+            <span>納期 <b>1.5ヶ月〜</b></span>
+            <span>GLP <b>準拠オプション</b></span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="howto">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-kicker">How It Works</div>
+      <h2 class="section-title">最短で動き出し、<br/>進捗が常に見える 3 ステップ。</h2>
+      <p class="section-sub">無料相談からプロジェクト着手まで最短 7 営業日。NDA 締結後は専任 PM がアサインされます。</p>
+    </div>
+    <div class="howto-row">
+      <div class="howto-step" data-step="1">
+        <h4>無料技術相談（オンライン）</h4>
+        <p>研究目的・必要なエンドポイント・希望納期を 30 分でヒアリング。最適なプロトコル設計案を翌営業日にお返しします。</p>
+        <span class="howto-time">最短 1 日</span>
+      </div>
+      <div class="howto-step" data-step="2">
+        <h4>見積 / NDA / 契約</h4>
+        <p>プロトコルとマイルストーン、価格を確定。NDA・委託契約を電子締結。すべての書類は標準テンプレートで即日対応可能。</p>
+        <span class="howto-time">3-5 営業日</span>
+      </div>
+      <div class="howto-step" data-step="3">
+        <h4>着手 / 進捗 24h 可視化</h4>
+        <p>専用ダッシュボードでガイドRNA設計→クローニング→マウス出生→ジェノタイピング→出荷予定まで、24時間以内更新で常に最新を共有。</p>
+        <span class="howto-time">着手から納品まで PM 直通</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROVEN QUALITY ============ -->
+<section class="proof" id="proof">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-kicker">Proven Quality</div>
+      <h2 class="section-title">数字で示す、研究現場からの信頼。</h2>
+      <p class="section-sub">アカデミア・製薬・農畜産の研究者から選ばれ続けた結果が、すべて数字に表れています。</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-num">1,200<sup>+</sup></div><div class="stat-lbl">累計受託案件</div></div>
+      <div class="stat-card"><div class="stat-num">480<sup>+</sup></div><div class="stat-lbl">学術論文掲載</div></div>
+      <div class="stat-card"><div class="stat-num">98<sup>%</sup></div><div class="stat-lbl">納期遵守率</div></div>
+      <div class="stat-card"><div class="stat-num">60<sup>+</sup></div><div class="stat-lbl">産学官連携機関</div></div>
+    </div>
+    <div class="press-banner">
+      <span class="press-banner-title">Featured In</span>
+      <div class="press-logos">
+        <span class="press-logo">Nature</span>
+        <span class="press-logo">Cell</span>
+        <span class="press-logo">Nikkei Biotech</span>
+        <span class="press-logo">日経新聞</span>
+        <span class="press-logo">NHK</span>
+        <span class="press-logo">Biotech Trends</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOICE ============ -->
+<section class="voice">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-kicker">Voice of Researchers</div>
+      <h2 class="section-title">研究者・現場の声</h2>
+      <p class="section-sub">プロジェクト完了後、研究機関 / 製薬企業の研究責任者から寄せられた評価です。</p>
+    </div>
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">"納期の読みやすさが他社と比べて圧倒的。ダッシュボードが常時更新されるので、研究計画を立てやすい。3 プロジェクト連続で依頼しました。"</p>
+        <div class="voice-author"><div class="voice-avatar">A</div><div class="voice-meta"><b>国立大学・教授</b><span>神経科学 / 50 代</span></div></div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">"品質保証データの完成度が高く、論文 Methods にほぼ転載できる。Reviewer からの追加実験要求がほぼゼロになりました。"</p>
+        <div class="voice-author"><div class="voice-avatar">B</div><div class="voice-meta"><b>大手製薬・主任研究員</b><span>創薬研究 / 40 代</span></div></div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p class="voice-text">"動物実験倫理書類のテンプレートまで用意してくれる。委員会対応が劇的にラクになりました。学内でも紹介しています。"</p>
+        <div class="voice-author"><div class="voice-avatar">C</div><div class="voice-meta"><b>研究所・主席研究員</b><span>動物実験 / 30 代</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="section-kicker">FAQ</div>
+      <h2 class="section-title">よくあるご質問</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary class="faq-q"><span><span class="faq-q-num">Q1</span>納期はどれくらいで対応してもらえますか？</span></summary>
+        <div class="faq-a">マウス受託作製の場合、標準で <b>3.5〜5 ヶ月</b>（編集設計の難度による）。細胞株作製は <b>2 ヶ月〜</b>。お急ぎ案件はフロントローディングで最大 30% 短縮可能。詳細は無料相談でお見積もりします。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span><span class="faq-q-num">Q2</span>価格はどのように決まりますか？</span></summary>
+        <div class="faq-a">編集対象の難度・必要な系統数・要求品質（基本 / 学術論文用 / GLP）で見積もり。複数サービス組み合わせ時はワンストップ割引（最大 15%）あり。<b>無料相談でお見積もり書を翌営業日に提出</b>します。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span><span class="faq-q-num">Q3</span>複数プロジェクトを同時に依頼できますか？</span></summary>
+        <div class="faq-a">可能です。専任 PM がアサインされ、複数プロジェクトを統合ダッシュボードで管理。年間契約・包括契約での <b>10〜20% 割引プラン</b> もあります。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span><span class="faq-q-num">Q4</span>論文化サポートはありますか？</span></summary>
+        <div class="faq-a">品質保証データ（シーケンス・コピー数・オフターゲット解析）を標準添付。論文の Methods 章にそのまま転載可能な形式で納品。<b>Co-author 表記不要</b>のサービス契約形態です。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span><span class="faq-q-num">Q5</span>動物実験倫理・コンプライアンス対応は？</span></summary>
+        <div class="faq-a">3R（Replacement / Reduction / Refinement）原則に完全準拠。AAALAC 認証施設に準ずる飼育環境。動物実験委員会への提出書類テンプレートを標準提供。</div>
+      </details>
+      <details class="faq-item">
+        <summary class="faq-q"><span><span class="faq-q-num">Q6</span>機密保持はどう担保されますか？</span></summary>
+        <div class="faq-a">標準で <b>NDA を着手前に締結</b>。研究内容・系統情報・関連データすべて第三者開示禁止。ISO 27001 準拠の情報セキュリティ管理体制で物理 / 論理両面で保護します。</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMPAIGN ============ -->
+<section class="campaign">
+  <div class="campaign-kicker">Limited Campaign</div>
+  <h2>初回ご相談の方限定<br/><span class="em">技術設計レビュー無料 + 見積 15% OFF</span></h2>
+  <p>「やりたいことが固まりきらない」段階でもOK。専門 PhD スタッフが、研究設計のフィードバックを無料で提供します。初回ご契約に進まれた場合は、見積から 15% を割引。</p>
+  <button class="cta-primary" onclick="alert('コンセプトデモです。実際の問い合わせは行われません。')">キャンペーンを利用して相談する →</button>
+  <div class="campaign-deadline">※ 毎月先着 10 社限定 / 適用期限あり</div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="final-cta-bg"></div>
+  <div class="final-cta-overlay"></div>
+  <div class="final-cta-inner">
+    <h2>研究の "次の一手" を、<br/><span class="em">確かな技術</span> で。</h2>
+    <p>無料相談は 30 分。最適なプロトコル設計案を翌営業日にお返しします。まずは現状の課題から、お聞かせください。</p>
+    <button class="cta-primary" onclick="alert('コンセプトデモです。実際の問い合わせは行われません。')">無料技術相談を申し込む →</button>
+    <div class="guarantee-row">
+      <div class="guarantee"><div class="guarantee-icon">◆</div><b>納期保証</b><span>遅延時は契約に基づき対応</span></div>
+      <div class="guarantee"><div class="guarantee-icon">◆</div><b>品質保証</b><span>全件 QA データ標準添付</span></div>
+      <div class="guarantee"><div class="guarantee-icon">◆</div><b>機密保護</b><span>NDA + ISO 27001 準拠</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-col">
+      <a href="#" class="logo" style="color:#fff;margin-bottom:18px">
+        <div class="logo-mark">GB</div>
+        <div class="logo-text">GenoCraft Bio<small>PRECISION GENOME ENGINEERING</small></div>
+      </a>
+      <p style="font-size:13px;line-height:1.8;color:#A8B5CC">研究大学発のスタートアップ。<br/>ゲノム編集と精密育種で、研究と産業の未来を切り拓きます。</p>
+    </div>
+    <div class="footer-col">
+      <h5>SERVICES</h5>
+      <a href="#services">研究マウス受託</a>
+      <a href="#services">細胞株作製</a>
+      <a href="#services">精密育種</a>
+      <a href="#services">薬効評価試験</a>
+    </div>
+    <div class="footer-col">
+      <h5>COMPANY</h5>
+      <a href="#">会社概要</a>
+      <a href="#">代表メッセージ</a>
+      <a href="#">採用情報</a>
+      <a href="#">プレスリリース</a>
+    </div>
+    <div class="footer-col">
+      <h5>CONTACT</h5>
+      <a href="#">無料技術相談</a>
+      <a href="#">資料ダウンロード</a>
+      <a href="#">メルマガ登録</a>
+      <a href="#">採用エントリー</a>
+    </div>
+  </div>
+
+  <div class="footer-disclaimer">
+    <strong>CONCEPT DESIGN DEMO — DISCLAIMER</strong>
+    本ページは、CVR最適化を目的とした LP デザインのコンセプトデモです。「GenoCraft Bio」は架空のブランドであり、実在企業・実在商品・実在人物とは一切関係ありません。商品画像はAI（gpt-image-2）により生成された架空のビジュアルです。掲載されている数値・実績・推薦コメントはすべてデザイン上のプレースホルダであり、実データではありません。
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 GenoCraft Bio (concept demo) — All design rights reserved.</span>
+    <span>Built with Claude Code + Codex CLI (gpt-image-2)</span>
+  </div>
+</footer>
+
+<!-- Sticky bottom CTA for mobile -->
+<div class="sticky-bottom">
+  <button class="cta-primary" onclick="alert('コンセプトデモです。')">無料相談 →</button>
+  <button class="cta-secondary" onclick="alert('コンセプトデモです。')">資料DL</button>
+</div>
+
+</body>
+</html>
